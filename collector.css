@@ -1,0 +1,156 @@
+.collector-page {
+    padding-top: 0;
+}
+
+.collector-hero {
+    margin-bottom: 24px;
+}
+
+.collector-card {
+    max-width: 940px;
+    margin: 0 auto;
+}
+
+.mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.mode-option {
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink);
+    transition: border-color var(--ease), background var(--ease), box-shadow var(--ease);
+}
+
+.mode-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.12);
+}
+
+.fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    outline: none;
+    color: var(--ink);
+    background: var(--surface);
+    transition: border-color var(--ease), box-shadow var(--ease), background var(--ease);
+}
+
+.field input:focus {
+    border-color: var(--primary);
+    box-shadow: var(--focus);
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+.collector-action {
+    margin-top: 18px;
+    width: 100%;
+}
+
+.status-box {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.status-box h3 {
+    margin: 0 0 10px;
+    font-size: 1.05rem;
+}
+
+.status-box p {
+    margin: 10px 0 0;
+    color: var(--muted);
+}
+
+.status-box.success {
+    border-color: rgba(5, 150, 105, 0.28);
+    background: linear-gradient(180deg, #ffffff 0%, rgba(5, 150, 105, 0.07) 100%);
+}
+
+#totalComments {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+#progressBar {
+    width: 100%;
+    height: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+#progressBar::-webkit-progress-bar {
+    background: var(--line-light);
+    border-radius: 999px;
+}
+
+#progressBar::-webkit-progress-value {
+    background: var(--gradient-primary);
+    border-radius: 999px;
+}
+
+#progressBar::-moz-progress-bar {
+    background: var(--gradient-primary);
+    border-radius: 999px;
+}
+
+.result-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.result-actions .formal-btn {
+    min-width: 180px;
+}
+
+@media (max-width: 720px) {
+    .fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .result-actions .formal-btn {
+        width: 100%;
+    }
+}

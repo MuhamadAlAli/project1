@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جمع تعليقات YouTube</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/collector.css">
+    
+
+</head>
+<body class="formal collector-page">
+
+<div class="formal-topbar">
+    <div class="container">
+        <span>نظام تحليل المشاعر والرأي العام</span>
+        <span id="topbar-date"></span>
+    </div>
+</div>
+
+<header class="formal-header">
+    <div class="container">
+        <a class="formal-brand" href="index.html">
+            <div class="formal-logo">AI</div>
+            <div>
+                <div class="formal-title">نظام تحليل المشاعر العربية</div>
+                <div class="formal-subtitle">جمع التعليقات وتحليلها ضمن مسار موحد</div>
+            </div>
+        </a>
+        <nav class="formal-nav navlinks">
+            <a href="index.html">الرئيسية</a>
+            <a href="batch.html">تحليل دفعات</a>
+            <a href="history.html">الأرشيف</a>
+            <a href="/collector" class="active">جمع تعليقات YouTube</a>
+            <a href="login.html">تسجيل الدخول</a>
+        </nav>
+    </div>
+</header>
+
+<section class="formal-hero collector-hero">
+    <div class="container">
+        <h1>جمع تعليقات YouTube</h1>
+        <p>
+            اجمع التعليقات عبر كلمة مفتاحية أو من فيديو محدد، ثم صدّرها مباشرة بصيغة CSV
+            أو أرسلها للتحليل داخل النظام.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+    <section class="section">
+        <div class="formal-card collector-card">
+            <h2 class="formal-section-title">إعداد الجمع</h2>
+            <p class="formal-section-sub">اختر طريقة الجمع ثم ابدأ التنفيذ.</p>
+
+            <div class="mode-switch" role="radiogroup" aria-label="طريقة الجمع">
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="keyword" checked>
+                    <span>بحث بكلمة مفتاحية</span>
+                </label>
+                <label class="mode-option">
+                    <input type="radio" name="mode" value="video">
+                    <span>فيديو محدد</span>
+                </label>
+            </div>
+
+            <div id="keyword-section" class="fields-grid">
+                <label class="field">
+                    <span>الكلمة المفتاحية</span>
+                    <input id="keyword" type="text" placeholder="مثال: الذكاء الاصطناعي">
+                </label>
+
+                <label class="field">
+                    <span>عدد الفيديوهات</span>
+                    <input id="videos" type="number" value="5" placeholder="5">
+                </label>
+
+                <label class="field">
+                    <span>التعليقات لكل فيديو</span>
+                    <input id="comments" type="number" value="100" placeholder="100">
+                </label>
+
+                <label class="field">
+                    <span>من تاريخ</span>
+                    <input id="start_date" type="date">
+                </label>
+
+                <label class="field">
+                    <span>إلى تاريخ</span>
+                    <input id="end_date" type="date">
+                </label>
+            </div>
+
+            <div id="video-section" class="fields-grid" style="display:none;">
+                <label class="field field-full">
+                    <span>رابط فيديو YouTube</span>
+                    <input id="video_url" type="text" placeholder="https://www.youtube.com/watch?v=...">
+                </label>
+
+                <label class="field">
+                    <span>عدد التعليقات</span>
+                    <input id="video_comments" type="number" value="100" placeholder="100">
+                </label>
+
+                <label class="field">
+                    <span>من تاريخ</span>
+                    <input id="video_start_date" type="date">
+                </label>
+
+                <label class="field">
+                    <span>إلى تاريخ</span>
+                    <input id="video_end_date" type="date">
+                </label>
+            </div>
+
+            <button id="collectBtn" class="formal-btn solid collector-action">جمع التعليقات</button>
+
+            <div id="progress-container" class="status-box" style="display:none;">
+                <h3>جاري الجمع...</h3>
+                <progress id="progressBar" value="0" max="100"></progress>
+                <p id="progressText">بدء التنفيذ...</p>
+            </div>
+
+            <div id="result-container" class="status-box success" style="display:none;">
+                <h3>اكتمل جمع التعليقات</h3>
+                <p>إجمالي التعليقات: <span id="totalComments">0</span></p>
+                <div class="result-actions">
+                    <a id="downloadBtn" href="#" class="formal-btn primary">تنزيل CSV</a>
+                    <button id="analyzeBtn" class="formal-btn solid">تحليل التعليقات</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="formal-footer">
+    <div class="container">
+        © <span id="footer-year"></span> نظام تحليل المشاعر العربية.
+    </div>
+</footer>
+
+<script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    document.getElementById('topbar-date').textContent = new Date().toLocaleDateString('ar-SA-u-nu-latn', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+    });
+</script>
+<script src="/collector.js"></script>
+
+</body>
+</html>
